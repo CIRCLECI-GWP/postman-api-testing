@@ -1,28 +1,28 @@
 {
 	"info": {
-		"_postman_id": "0c5c6111-ceff-4d15-9470-4ae16238e18d",
+		"_postman_id": "344c1121-bd5a-480b-9b3d-be82f16def40",
 		"name": "Users",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
 		{
-			"name": "/user/get",
+			"name": "Fetch the list of users",
 			"event": [
 				{
 					"listen": "test",
 					"script": {
-						"id": "87d73df9-c33e-4410-af90-ec5401a5127f",
+						"type": "text/javascript",
 						"exec": [
 							"pm.test(\"Request is successful with a status code of 200\", function () {",
 							"  pm.response.to.have.status(200);",
 							"});",
 							"",
-							"pm.test(\"Check that it returns an array\", function () {",
+							"pm.test(\"Check that it returns an array for data\", function () {",
 							"  var jsonData = pm.response.json();",
-							"  pm.expect(jsonData).to.be.an(\"array\");",
-							"});"
-						],
-						"type": "text/javascript"
+							"  pm.expect(jsonData[\"data\"]).to.be.an(\"array\");",
+							"});",
+							""
+						]
 					}
 				}
 			],
@@ -30,52 +30,35 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "{{api_url}}/user/get",
+					"raw": "{{api_url}}/users",
 					"host": [
 						"{{api_url}}"
 					],
 					"path": [
-						"user",
-						"get"
+						"users"
 					]
-				},
-				"description": "Fetches the list of users"
+				}
 			},
 			"response": []
 		},
 		{
-			"name": "/user/create",
+			"name": "Create User",
 			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"id": "c6b52a15-25c1-4303-bd7f-c52bc15f7365",
-						"exec": [
-							"let random = +new Date();",
-							"",
-							"pm.globals.set(\"username\", `${random}-user`);",
-							"pm.globals.set(\"email\", `${random}-user@test.com`);",
-							""
-						],
-						"type": "text/javascript"
-					}
-				},
 				{
 					"listen": "test",
 					"script": {
-						"id": "3debf972-0a99-4556-a2ea-01ec30e8a9d7",
+						"type": "text/javascript",
 						"exec": [
 							"pm.test(\"User creation was successful\", function () {",
 							"  pm.expect(pm.response.code).to.be.oneOf([200, 201, 202]);",
 							"});",
 							"",
-							"pm.test(\"Confirm response message\", function () {",
+							"pm.test(\"Confirm job was assigned correctly\", function () {",
 							"  var jsonData = pm.response.json();",
-							"  pm.expect(jsonData.message).to.eql(\"User Successfully created\");",
+							"  pm.expect(jsonData[\"job\"]).to.eql(\"writer\");",
 							"});",
 							""
-						],
-						"type": "text/javascript"
+						]
 					}
 				}
 			],
@@ -86,35 +69,26 @@
 					"mode": "urlencoded",
 					"urlencoded": [
 						{
-							"key": "username",
-							"value": "{{username}}",
-							"type": "text"
+							"key": "name",
+							"value": "jeff"
 						},
 						{
-							"key": "email",
-							"value": "{{email}}",
-							"type": "text"
-						},
-						{
-							"key": "password",
-							"value": "qwerty",
-							"type": "text"
+							"key": "job",
+							"value": "writer"
 						}
 					]
 				},
 				"url": {
-					"raw": "{{api_url}}/user/create",
+					"raw": "{{api_url}}/users",
 					"host": [
 						"{{api_url}}"
 					],
 					"path": [
-						"user",
-						"create"
+						"users"
 					]
 				}
 			},
 			"response": []
 		}
-	],
-	"protocolProfileBehavior": {}
+	]
 }
